@@ -1,0 +1,53 @@
+Nullify 68M
+Copyright 2026 Null Velocity
+
+This model is licensed under the Apache License, Version 2.0 (see LICENSE).
+It was built with the following third-party material.
+
+Base model
+  ettin-encoder-68m, https://huggingface.co/jhu-clsp/ettin-encoder-68m
+  Licensed under the MIT License, as stated on its model card.
+  The model weights in this repository are a fine-tuned derivative of it.
+
+Training data
+  Nemotron-PII by NVIDIA, https://huggingface.co/datasets/nvidia/Nemotron-PII
+  (revision b70ffaf5ff39e079776134c5bf4381f00a9fd1ed)
+  Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+  Changes: examples were sampled, relabeled into this model's classes, and used for training.
+  The dataset itself is not redistributed here.
+
+  SPY, https://huggingface.co/datasets/mks-logic/SPY
+  Licensed under CC BY 4.0, as declared in its dataset card metadata.
+  Changes: examples were relabeled into this model's classes and used for training.
+  The dataset itself is not redistributed here.
+
+  gretel-pii-masking-en-v1 by Gretel, https://huggingface.co/datasets/gretelai/gretel-pii-masking-en-v1
+  Licensed under the Apache License, Version 2.0.
+  Changes: examples were relabeled into this model's classes and used for training.
+  The dataset itself is not redistributed here.
+
+Software
+  nullify.py includes code written for this release. Its runtime dependencies
+  (numpy, tokenizers, huggingface_hub, and either torch with transformers or
+  onnxruntime) are installed separately under their own licences.
+
+MIT License (applies to the base model ettin-encoder-68m)
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.

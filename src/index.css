@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+/* Prevent body scroll when modal dialog is open (Modern Web Guidance) */
+html:has(dialog[open]:modal) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* Native dialog centered with smooth backdrop */
+dialog.bt-dialog::backdrop {
+  background: rgb(15 23 42 / 0.55);
+  backdrop-filter: blur(2px);
+}
+
+/* Accessible determinate / indeterminate progress bar (Modern Web Guidance) */
+progress.bt-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  container-type: inline-size;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  height: 0.625rem;
+  width: 100%;
+}
+
+progress.bt-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.bt-progress::-webkit-progress-value {
+  background: #0f172a;
+  border-radius: 9999px;
+  transition: inline-size 0.25s ease;
+}
+
+progress.bt-progress::-moz-progress-bar {
+  background: #0f172a;
+  border-radius: 9999px;
+  transition: inline-size 0.25s ease;
+}
+
+@keyframes bt-progress-slide {
+  from {
+    translate: -35cqi 0;
+  }
+  to {
+    translate: 105cqi 0;
+  }
+}
+
+progress.bt-progress:indeterminate::-webkit-progress-value {
+  inline-size: 35cqi;
+  margin-right: auto;
+  animation: bt-progress-slide 1.2s ease-in-out infinite;
+}
+
+progress.bt-progress:indeterminate::-moz-progress-bar {
+  inline-size: 35cqi;
+  animation: bt-progress-slide 1.2s ease-in-out infinite;
+}

@@ -1,0 +1,35 @@
+{
+  "name": "brevitech-sanitise",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Brevitech AI Based Classification Redactor — 100% browser-only document sanitisation powered by Nullify 68M and independent Markdown policy governance.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "^0.2.0",
+    "lucide-react": "^0.511.0",
+    "mammoth": "^1.13.0",
+    "onnxruntime-web": "^1.21.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tesseract.js": "^6.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2",
+    "vitest": "^3.1.2"
+  }
+}
