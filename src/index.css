@@ -63,3 +63,68 @@ progress.bt-progress:indeterminate::-moz-progress-bar {
   inline-size: 35cqi;
   animation: bt-progress-slide 1.2s ease-in-out infinite;
 }
+
+/* Landing transition animations (compositor-only, opt-in via prefers-reduced-motion) */
+@keyframes bt-stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bt-ring-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  45% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes bt-check-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bt-bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bt-landing-stage {
+    animation: bt-stage-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .bt-landing-ring {
+    animation: bt-ring-pulse 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s infinite;
+  }
+  .bt-landing-check {
+    animation: bt-check-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  }
+  .bt-landing-bar {
+    animation: bt-bar-fill 1.95s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+}

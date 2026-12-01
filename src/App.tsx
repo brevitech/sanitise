@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Info, Shield } from 'lucide-react';
+import { Info, Lock, Shield } from 'lucide-react';
 import { clearCachedModelAssets, getCachedModelStatus } from './ai/modelCache';
 import { nullifyClient, probeWebGpuAvailability } from './ai/nullifyClient';
 import { ExportScreen } from './components/ExportScreen';
 import { InfoDialog } from './components/InfoDialog';
+import { LandingTransition } from './components/LandingTransition';
+import { ReferralGateScreen } from './components/ReferralGateScreen';
 import { ReviewScreen } from './components/ReviewScreen';
 import { UploadScreen } from './components/UploadScreen';
 import { extractDocxDocument } from './documents/docxProcessor';
@@ -22,6 +24,9 @@ import type {
 } from './types/sanitise';
 
 type ScreenStep = 'upload' | 'review' | 'export';
+type AccessGateState = 'locked' | 'animating' | 'unlocked';
+
+const REFERRAL_SESSION_KEY = 'brevitech_sanitise_referral_verified';
 
 const SAMPLE_TEXT = `CONFIDENTIAL INCIDENT BRIEF — BREVITECH INTERNAL
 
@@ -38,6 +43,16 @@ Review Reference: Meeting scheduled at Northbridge Clinic on 14 November 2026
 regarding standard network throughput telemetry and public TLS documentation.`;
 
 export function App() {
+  const [gateState, setGateState] = useState<AccessGateState>(() => {
+    try {
+      return typeof sessionStorage !== 'undefined' &&
+        sessionStorage.getItem(REFERRAL_SESSION_KEY) === '1'
+        ? 'unlocked'
+        : 'locked';
+    } catch {
+      return 'locked';
+    }
+  });
   const [step, setStep] = useState<ScreenStep>('upload');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [policyMarkdown, setPolicyMarkdown] = useState<string>(DEFAULT_POLICY_MARKDOWN);
@@ -183,6 +198,32 @@ export function App() {
     await refreshCacheStatus();
   };
 
+  const handleReferralVerified = () => {
+    try {
+      sessionStorage.setItem(REFERRAL_SESSION_KEY, '1');
+    } catch {
+      // Continue cleanly even if storage is disabled
+    }
+    setGateState('animating');
+  };
+
+  const handleLockSession = () => {
+    try {
+      sessionStorage.removeItem(REFERRAL_SESSION_KEY);
+    } catch {
+      // Ignore storage failures
+    }
+    setGateState('locked');
+  };
+
+  if (gateState === 'locked') {
+    return <ReferralGateScreen onVerified={handleReferralVerified} />;
+  }
+
+  if (gateState === 'animating') {
+    return <LandingTransition onComplete={() => setGateState('unlocked')} />;
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
@@ -237,6 +278,15 @@ export function App() {
             >
               <Info className="h-3.5 w-3.5" />
               Safety &amp; Notice
+            </button>
+            <button
+              type="button"
+              onClick={handleLockSession}
+              title="Lock session and return to referral gate"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+            >
+              <Lock className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Lock</span>
             </button>
           </div>
         </div>
